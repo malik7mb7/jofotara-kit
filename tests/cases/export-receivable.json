@@ -1,0 +1,26 @@
+{
+  "number": "EXP-7",
+  "uuid": "8055b137-a128-46d6-9421-8c2a6de57465",
+  "date": "2026-12-01",
+  "counter": 7,
+  "kind": "sales",
+  "scope": "export",
+  "payment": "receivable",
+  "seller": {
+    "taxNumber": "12345678",
+    "name": "الشركة الفنية لبيع المستلزمات",
+    "incomeSourceSequence": "9932895"
+  },
+  "buyer": {
+    "name": "Gulf Trading LLC"
+  },
+  "lines": [
+    {
+      "id": "A-1",
+      "name": "Olive oil 1L",
+      "quantity": 12,
+      "unitPrice": 6.5,
+      "taxRate": 0
+    }
+  ]
+}

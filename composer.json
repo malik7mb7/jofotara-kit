@@ -1,0 +1,36 @@
+{
+    "name": "malik7mb7/jofotara-kit",
+    "description": "Build and send Jordan JoFotara e-invoices from PHP, Node.js or Python, with a fake server for testing and a WooCommerce plugin.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "jofotara",
+        "jordan",
+        "e-invoicing",
+        "einvoice",
+        "ubl",
+        "istd",
+        "woocommerce"
+    ],
+    "homepage": "https://github.com/malik7mb7/jofotara-kit#readme",
+    "authors": [
+        {
+            "name": "malik7mb7",
+            "homepage": "https://malik7mb7.com/en/"
+        }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "suggest": {
+        "ext-curl": "Needed by the built-in HTTP transport of Jofotara\\Client"
+    },
+    "autoload": {
+        "psr-4": {
+            "Jofotara\\": "php/src/"
+        }
+    },
+    "scripts": {
+        "test": "php php/tests/run.php"
+    }
+}

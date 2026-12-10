@@ -1,0 +1,42 @@
+{
+  "number": "EIN00002",
+  "uuid": "8055b137-a128-46d6-9421-8c2a6de57465",
+  "date": "2023-11-01",
+  "counter": 2,
+  "kind": "income",
+  "note": "ملاحظات",
+  "seller": {
+    "taxNumber": "12345678",
+    "name": "الشركة الفنية لبيع المستلزمات",
+    "incomeSourceSequence": "9932895"
+  },
+  "buyer": {
+    "idType": "TN",
+    "id": "555555",
+    "name": "أحمد محمد",
+    "postalCode": "1234",
+    "phone": "777888999"
+  },
+  "returnOf": {
+    "number": "EIN00001",
+    "uuid": "0043e15e-740b-4e1b-889d-504afdb1d1d2",
+    "total": "128",
+    "reason": "تم الارجاع بسبب خلل في المنتج"
+  },
+  "lines": [
+    {
+      "id": 1,
+      "name": "Biscuit",
+      "quantity": "33",
+      "unitPrice": "2",
+      "discount": "2"
+    },
+    {
+      "id": 2,
+      "name": "Choclate",
+      "quantity": "33",
+      "unitPrice": "2",
+      "discount": "2"
+    }
+  ]
+}

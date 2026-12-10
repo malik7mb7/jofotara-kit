@@ -1,0 +1,34 @@
+{
+  "number": "A&B/<1>",
+  "uuid": "0043e15e-740b-4e1b-889d-504afdb1d1d2",
+  "date": "2024-02-29",
+  "counter": 3,
+  "kind": "sales",
+  "note": "  سطر أول\r\nسطر ثانٍ  ",
+  "seller": {
+    "taxNumber": "12345678",
+    "name": "محل \"الأمل\" & شركاه",
+    "incomeSourceSequence": "9932895"
+  },
+  "lines": [
+    {
+      "name": "خدمة <خاصة> 🎉",
+      "quantity": 0.1,
+      "unitPrice": 3,
+      "taxRate": "16"
+    },
+    {
+      "name": "وزن",
+      "quantity": "1.234567891",
+      "unitPrice": "7.000000007",
+      "discount": 0,
+      "taxRate": 16
+    },
+    {
+      "name": "ربع",
+      "quantity": 10000000,
+      "unitPrice": 1e-7,
+      "taxRate": 4
+    }
+  ]
+}

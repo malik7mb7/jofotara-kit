@@ -1,0 +1,46 @@
+{
+  "number": "EIN00091",
+  "uuid": "8055b137-a128-46d6-9421-8c2a6de57465",
+  "date": "2026-02-28",
+  "counter": 2,
+  "kind": "special",
+  "seller": {
+    "taxNumber": "12345678",
+    "name": "الشركة الفنية لبيع المستلزمات",
+    "incomeSourceSequence": "9932895"
+  },
+  "buyer": {
+    "idType": "TN",
+    "id": "33445544",
+    "name": "احمد محمود",
+    "postalCode": "33554",
+    "governorate": "JO-AZ",
+    "phone": "777888999"
+  },
+  "returnOf": {
+    "number": "EIN00090",
+    "uuid": "0043e15e-740b-4e1b-889d-504afdb1d1d2",
+    "total": "1111",
+    "reason": "تم الارجاع بسبب خلل في المنتج"
+  },
+  "lines": [
+    {
+      "id": 1,
+      "name": "Malboro",
+      "quantity": "10",
+      "unitPrice": "50",
+      "discount": "5",
+      "taxRate": 10,
+      "specialTax": "10"
+    },
+    {
+      "id": 2,
+      "name": "Malboro2",
+      "quantity": "10",
+      "unitPrice": "50",
+      "discount": "5",
+      "taxRate": 10,
+      "specialTax": "10"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[
+  { "name": "submitted", "httpStatus": 200, "body": "{\"EINV_RESULTS\":{\"status\":\"PASS\",\"WARNINGS\":[],\"ERRORS\":[]},\"EINV_STATUS\":\"SUBMITTED\",\"EINV_QR\":\"abc\",\"EINV_NUM\":\"EIN1\"}", "outcome": "accepted", "alreadySubmitted": false, "message": "" },
+  { "name": "already submitted", "httpStatus": 200, "body": "{\"EINV_STATUS\":\"ALREADY_SUBMITTED\",\"EINV_QR\":\"abc\"}", "outcome": "accepted", "alreadySubmitted": true, "message": "" },
+  { "name": "submitted without QR", "httpStatus": 200, "body": "{\"EINV_STATUS\":\"SUBMITTED\",\"EINV_QR\":null}", "outcome": "unknown", "alreadySubmitted": false, "message": "The answer says submitted but has no QR code" },
+  { "name": "not submitted", "httpStatus": 200, "body": "{\"EINV_RESULTS\":{\"status\":\"ERROR\",\"ERRORS\":[{\"EINV_CODE\":\"totalGeneralTaxesAmount\",\"EINV_CATEGORY\":\"invoice\",\"EINV_MESSAGE\":\"Total General Amount is Not Correct\"}]},\"EINV_STATUS\":\"NOT_SUBMITTED\",\"EINV_QR\":null}", "outcome": "rejected", "alreadySubmitted": false, "message": "Total General Amount is Not Correct" },
+  { "name": "bad request with message", "httpStatus": 400, "body": "{\"EINV_MESSAGE\":\"Postal code length is incorrect\"}", "outcome": "rejected", "alreadySubmitted": false, "message": "Postal code length is incorrect" },
+  { "name": "bad request without JSON", "httpStatus": 400, "body": "Bad Request", "outcome": "rejected", "alreadySubmitted": false, "message": "JoFotara did not accept the invoice" },
+  { "name": "wrong keys", "httpStatus": 403, "body": "{\"message\":\"Forbidden\"}", "outcome": "unauthorized", "alreadySubmitted": false, "message": "JoFotara refused the Client-Id or Secret-Key" },
+  { "name": "server error", "httpStatus": 500, "body": "<html>oops</html>", "outcome": "unknown", "alreadySubmitted": false, "message": "Unexpected answer (HTTP 500)" },
+  { "name": "gateway timeout", "httpStatus": 504, "body": "", "outcome": "unknown", "alreadySubmitted": false, "message": "Unexpected answer (HTTP 504)" },
+  { "name": "server error that claims success", "httpStatus": 500, "body": "{\"EINV_STATUS\":\"SUBMITTED\",\"EINV_QR\":\"abc\"}", "outcome": "unknown", "alreadySubmitted": false, "message": "Unexpected answer (HTTP 500)" },
+  { "name": "redirect", "httpStatus": 302, "body": "", "outcome": "unknown", "alreadySubmitted": false, "message": "Unexpected answer (HTTP 302)" },
+  { "name": "200 that is not JSON", "httpStatus": 200, "body": "OK", "outcome": "unknown", "alreadySubmitted": false, "message": "Unexpected answer (HTTP 200)" },
+  { "name": "200 with an unknown status", "httpStatus": 200, "body": "{\"EINV_STATUS\":\"PENDING\"}", "outcome": "unknown", "alreadySubmitted": false, "message": "Unexpected answer (HTTP 200)" }
+]

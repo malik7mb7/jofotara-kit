@@ -1,0 +1,37 @@
+{
+  "number": "EIN0001",
+  "uuid": "0043e15e-740b-4e1b-889d-504afdb1d1d2",
+  "date": "2023-11-20",
+  "counter": 1,
+  "kind": "sales",
+  "note": "ملاحظات",
+  "seller": {
+    "taxNumber": "12345678",
+    "name": "الشركة الفنية لبيع المستلزمات",
+    "incomeSourceSequence": "9932895"
+  },
+  "buyer": {
+    "idType": "TN",
+    "id": "33445544",
+    "name": "احمد محمود",
+    "postalCode": "33554",
+    "governorate": "JO-AZ",
+    "phone": "777888999"
+  },
+  "lines": [
+    {
+      "name": "Biscuit",
+      "quantity": "33",
+      "unitPrice": "2",
+      "discount": "2",
+      "taxRate": 7
+    },
+    {
+      "name": "Choclate",
+      "quantity": "10",
+      "unitPrice": "5",
+      "taxRate": 0,
+      "taxCategory": "Z"
+    }
+  ]
+}

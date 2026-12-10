@@ -1,0 +1,51 @@
+{
+  "name": "@malik7mb7/jofotara-kit",
+  "version": "0.1.0",
+  "description": "Build and send Jordan JoFotara e-invoices from PHP, Node.js or Python, with a fake server for testing and a WooCommerce plugin.",
+  "keywords": [
+    "jofotara",
+    "jordan",
+    "e-invoicing",
+    "einvoice",
+    "ubl",
+    "istd",
+    "woocommerce"
+  ],
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "malik7mb7",
+  "homepage": "https://github.com/malik7mb7/jofotara-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/malik7mb7/jofotara-kit.git"
+  },
+  "exports": {
+    ".": {
+      "types": "./js/index.d.ts",
+      "default": "./js/index.js"
+    },
+    "./fake-server": "./js/fake-server.js"
+  },
+  "types": "./js/index.d.ts",
+  "bin": {
+    "jofotara-fake": "js/fake-server.js"
+  },
+  "files": [
+    "js/*.js",
+    "js/index.d.ts",
+    "!js/*.test.js"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "npm run test:js && npm run test:php && npm run test:py",
+    "test:js": "node --test",
+    "test:php": "php php/tests/run.php && php wordpress/tests/run.php",
+    "test:py": "python -m unittest discover -s python/tests",
+    "fake": "node js/fake-server.js",
+    "build:plugin": "node scripts/build-plugin.mjs",
+    "readme:check": "node scripts/readme-check.mjs README.md"
+  }
+}
