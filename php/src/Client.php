@@ -80,10 +80,13 @@ final class Client
     public static function classify(int $httpStatus, string $bodyText): array
     {
         $decoded = json_decode($bodyText, true);
-        $body = is_array($decoded) && !array_is_list($decoded) ? $decoded : null;
+        // PHP decodes both {} and [] to an empty array; only a JSON object counts, as in the other libraries.
+        $isObject = is_array($decoded)
+            && (!array_is_list($decoded) || ($decoded === [] && str_starts_with(ltrim($bodyText, " \t\n\r"), '{')));
+        $body = $isObject ? $decoded : null;
         $string = static fn (mixed $v): ?string => is_string($v) && $v !== '' ? $v : null;
         $entries = static function (mixed $list): array {
-            if (!is_array($list)) {
+            if (!is_array($list) || !array_is_list($list)) {
                 return [];
             }
             $text = static fn (mixed $e, string $key): string => is_array($e) && is_string($e[$key] ?? null) ? $e[$key] : '';
@@ -103,16 +106,18 @@ final class Client
         }
 
         $ok = $httpStatus >= 200 && $httpStatus < 300;
+        // The guide (p104) says EINV_STATUS decides, not the HTTP code: a 400 that says submitted is not a rejection.
+        $saysSubmitted = $status === 'SUBMITTED' || $status === 'ALREADY_SUBMITTED';
         $qr = $string($body['EINV_QR'] ?? null);
         $outcome = 'unknown';
         $message = '';
         if ($httpStatus === 401 || $httpStatus === 403) {
             $outcome = 'unauthorized';
             $message = 'JoFotara refused the Client-Id or Secret-Key';
-        } elseif (($ok && $status === 'NOT_SUBMITTED') || $httpStatus === 400) {
+        } elseif (($ok && $status === 'NOT_SUBMITTED') || ($httpStatus === 400 && !$saysSubmitted)) {
             $outcome = 'rejected';
             $message = ($errors[0]['message'] ?? '') ?: 'JoFotara did not accept the invoice';
-        } elseif ($ok && ($status === 'SUBMITTED' || $status === 'ALREADY_SUBMITTED')) {
+        } elseif ($ok && $saysSubmitted) {
             if ($qr !== null) {
                 $outcome = 'accepted';
             } else {

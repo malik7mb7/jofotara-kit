@@ -80,6 +80,12 @@ foreach ($json('_responses.json') as $spec) {
         $same($spec['alreadySubmitted'], $result['alreadySubmitted']);
         $same($spec['message'], $result['message']);
         $same($spec['outcome'] === 'accepted', $result['qr'] !== null);
+        if (isset($spec['errorCount'])) {
+            $same($spec['errorCount'], count($result['errors']));
+        }
+        if (isset($spec['bodyType'])) {
+            $same($spec['bodyType'], is_string($result['body']) ? 'text' : 'object');
+        }
     });
 }
 

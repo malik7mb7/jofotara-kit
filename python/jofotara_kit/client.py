@@ -3,6 +3,7 @@
 import base64
 import http.client
 import json
+import math
 import re
 import socket
 import urllib.error
@@ -84,16 +85,18 @@ def classify_response(http_status: int, body_text: str) -> dict:
         errors.append({"code": "", "category": "", "message": data["EINV_MESSAGE"]})
 
     ok = 200 <= http_status < 300
+    # The guide (p104) says EINV_STATUS decides, not the HTTP code: a 400 that says submitted is not a rejection.
+    says_submitted = status in ("SUBMITTED", "ALREADY_SUBMITTED")
     qr = _string(data.get("EINV_QR"))
     outcome = "unknown"
     message = ""
     if http_status in (401, 403):
         outcome = "unauthorized"
         message = "JoFotara refused the Client-Id or Secret-Key"
-    elif (ok and status == "NOT_SUBMITTED") or http_status == 400:
+    elif (ok and status == "NOT_SUBMITTED") or (http_status == 400 and not says_submitted):
         outcome = "rejected"
         message = (errors[0]["message"] if errors else "") or "JoFotara did not accept the invoice"
-    elif ok and status in ("SUBMITTED", "ALREADY_SUBMITTED"):
+    elif ok and says_submitted:
         if qr:
             outcome = "accepted"
         else:
@@ -124,6 +127,10 @@ class JofotaraClient:
         self._client_id = _credential(client_id, "clientId")
         self._secret_key = _credential(secret_key, "secretKey")
         self._endpoint = _check_endpoint(endpoint)
+        # Checked here: inside submit() a bad value would look like a send that may have arrived.
+        valid = isinstance(timeout, (int, float)) and not isinstance(timeout, bool) and math.isfinite(timeout)
+        if not valid or timeout <= 0:
+            raise JofotaraError("timeout", "must be a number of seconds above 0")
         self._timeout = timeout
         handlers = [_NoRedirect()]
         if urllib.parse.urlsplit(endpoint).hostname in _LOOPBACK:

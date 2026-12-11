@@ -136,8 +136,8 @@ function unlock(int $orderId): void
     $wpdb->query($wpdb->prepare("DELETE FROM {$wpdb->options} WHERE option_name = %s", 'jofotara_kit_lock_' . $orderId));
 }
 
-/** The WordPress HTTP API as the transport of the library. */
-function transport(string $url, array $headers, string $body, int $timeout): array
+/** The WordPress HTTP API as the transport of the library. $headers holds the keys, so stack traces hide it. */
+function transport(string $url, #[\SensitiveParameter] array $headers, string $body, int $timeout): array
 {
     $response = wp_remote_post($url, [
         'headers' => $headers,

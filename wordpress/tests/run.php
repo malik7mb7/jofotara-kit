@@ -595,6 +595,12 @@ namespace {
         same(0, amount(1e-12, 'x'));
     });
 
+    $test('the keys passed to the HTTP transport are hidden from stack traces', static function (): void {
+        $headers = (new ReflectionFunction('JofotaraKit\\WooCommerce\\transport'))->getParameters()[1];
+        same('headers', $headers->getName());
+        same(1, count($headers->getAttributes(SensitiveParameter::class)));
+    });
+
     $test('the settings keep the secret and never print it', static function (): void {
         $clean = JofotaraKit\WooCommerce\sanitize_settings(['client_id' => ' a%41<b ', 'secret_key' => '', 'kind' => 'special']);
         same('a%41<b', $clean['client_id']);

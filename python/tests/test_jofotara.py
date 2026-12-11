@@ -153,6 +153,10 @@ class ClientTests(unittest.TestCase):
                 self.assertEqual(result["alreadySubmitted"], spec["alreadySubmitted"])
                 self.assertEqual(result["message"], spec["message"])
                 self.assertEqual(result["qr"] is not None, spec["outcome"] == "accepted")
+                if "errorCount" in spec:
+                    self.assertEqual(len(result["errors"]), spec["errorCount"])
+                if "bodyType" in spec:
+                    self.assertEqual("text" if isinstance(result["body"], str) else "object", spec["bodyType"])
 
     def test_request_matches_the_guide(self):
         result = self.client().submit(self.xml)
@@ -202,6 +206,13 @@ class ClientTests(unittest.TestCase):
         for good in (ENDPOINT, "http://localhost:1/", "http://127.0.0.1:1/", "http://[::1]:1/"):
             JofotaraClient("id", "k", endpoint=good)
         self.assertEqual(ENDPOINT, "https://backend.jofotara.gov.jo/core/invoices/")
+
+    def test_bad_timeout_is_refused_at_once(self):
+        # A timeout of 0 or None would fail or hang inside submit(), where it looks like a send that may have arrived.
+        for bad in (0, -1, None, True, "30", float("inf"), float("nan")):
+            with self.subTest(bad), self.assertRaises(JofotaraError):
+                JofotaraClient("id", "k", timeout=bad)
+        JofotaraClient("id", "k", timeout=0.5)
 
     def test_only_built_xml_is_sent(self):
         for bad in ("<Invoice/>", None):

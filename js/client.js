@@ -56,16 +56,18 @@ export function classifyResponse(httpStatus, bodyText) {
   if (stringOrNull(body?.EINV_MESSAGE)) errors.push({ code: "", category: "", message: body.EINV_MESSAGE });
 
   const ok = httpStatus >= 200 && httpStatus < 300;
+  // The guide (p104) says EINV_STATUS decides, not the HTTP code: a 400 that says submitted is not a rejection.
+  const saysSubmitted = status === "SUBMITTED" || status === "ALREADY_SUBMITTED";
   const qr = stringOrNull(body?.EINV_QR);
   let outcome = "unknown";
   let message = "";
   if (httpStatus === 401 || httpStatus === 403) {
     outcome = "unauthorized";
     message = "JoFotara refused the Client-Id or Secret-Key";
-  } else if ((ok && status === "NOT_SUBMITTED") || httpStatus === 400) {
+  } else if ((ok && status === "NOT_SUBMITTED") || (httpStatus === 400 && !saysSubmitted)) {
     outcome = "rejected";
     message = errors[0]?.message || "JoFotara did not accept the invoice";
-  } else if (ok && (status === "SUBMITTED" || status === "ALREADY_SUBMITTED")) {
+  } else if (ok && saysSubmitted) {
     if (qr) outcome = "accepted";
     else message = "The answer says submitted but has no QR code";
   } else {
@@ -107,6 +109,11 @@ export class JofotaraClient {
     this.#clientId = credential(clientId, "clientId");
     this.#secretKey = credential(secretKey, "secretKey");
     this.#endpoint = checkEndpoint(endpoint);
+    // Checked here: inside submit() a bad value would look like a send that may have arrived.
+    if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1) {
+      throw new JofotaraError("timeoutMs", "must be a whole number of milliseconds from 1");
+    }
+    if (typeof send !== "function") throw new JofotaraError("fetch", "must be a function");
     this.#timeoutMs = timeoutMs;
     this.#fetch = send;
   }

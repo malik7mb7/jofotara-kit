@@ -21,6 +21,8 @@ for (const spec of JSON.parse(readFileSync(new URL("_responses.json", cases), "u
     assert.equal(result.alreadySubmitted, spec.alreadySubmitted);
     assert.equal(result.message, spec.message);
     assert.equal(result.qr !== null, spec.outcome === "accepted");
+    if ("errorCount" in spec) assert.equal(result.errors.length, spec.errorCount);
+    if ("bodyType" in spec) assert.equal(typeof result.body === "string" ? "text" : "object", spec.bodyType);
   });
 }
 
@@ -105,6 +107,15 @@ test("the endpoint must be https, or http on this computer", () => {
   }
   for (const good of [ENDPOINT, "http://localhost:1/", "http://127.0.0.1:1/", "http://[::1]:1/"]) make(good);
   assert.equal(ENDPOINT, "https://backend.jofotara.gov.jo/core/invoices/");
+});
+
+test("a bad timeout or fetch is refused at once, not reported later as a send that may have arrived", () => {
+  const make = (options) => new JofotaraClient({ clientId: "a", secretKey: "b", ...options });
+  for (const timeoutMs of [-1, 0, 1.5, Infinity, "30", null]) {
+    assert.throws(() => make({ timeoutMs }), (e) => e instanceof JofotaraError && e.field === "timeoutMs", String(timeoutMs));
+  }
+  assert.throws(() => make({ fetch: "nope" }), (e) => e instanceof JofotaraError && e.field === "fetch");
+  make({ timeoutMs: 1 });
 });
 
 test("only built XML can be sent", async () => {
