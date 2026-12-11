@@ -19,7 +19,7 @@ Not covered: consumer price invoices, currencies other than JOD, and any local c
 
 ## Quick start
 
-Nothing is published to npm, Packagist or PyPI yet, so work from a clone. The npm package named `jofotara-kit` is a different project.
+Nothing is published to npm, Packagist or PyPI yet, so work from a clone. On npm this package is named `@malik7mb7/jofotara-kit`; the unscoped `jofotara-kit` there is a different project.
 
 ```bash
 git clone https://github.com/malik7mb7/jofotara-kit.git
