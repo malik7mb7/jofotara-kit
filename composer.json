@@ -1,6 +1,6 @@
 {
     "name": "malik7mb7/jofotara-kit",
-    "description": "Build and send Jordan JoFotara e-invoices from PHP, Node.js or Python, with a fake server for testing and a WooCommerce plugin.",
+    "description": "Build and send Jordan JoFotara e-invoices from JavaScript, PHP or Python, with a fake server for development and an experimental WooCommerce plugin.",
     "type": "library",
     "license": "MIT",
     "keywords": [

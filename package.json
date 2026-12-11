@@ -1,7 +1,7 @@
 {
   "name": "@malik7mb7/jofotara-kit",
   "version": "0.1.0",
-  "description": "Build and send Jordan JoFotara e-invoices from PHP, Node.js or Python, with a fake server for testing and a WooCommerce plugin.",
+  "description": "Build and send Jordan JoFotara e-invoices from JavaScript, PHP or Python, with a fake server for development and an experimental WooCommerce plugin.",
   "keywords": [
     "jofotara",
     "jordan",
@@ -43,7 +43,7 @@
     "test": "npm run test:js && npm run test:php && npm run test:py",
     "test:js": "node --test",
     "test:php": "php php/tests/run.php && php wordpress/tests/run.php",
-    "test:py": "python -m unittest discover -s python/tests",
+    "test:py": "node scripts/python.mjs -m unittest discover -s python/tests",
     "fake": "node js/fake-server.js",
     "build:plugin": "node scripts/build-plugin.mjs",
     "readme:check": "node scripts/readme-check.mjs README.md"

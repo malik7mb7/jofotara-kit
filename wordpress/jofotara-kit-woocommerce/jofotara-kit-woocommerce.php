@@ -10,7 +10,6 @@
  * Author: malik7mb7
  * Author URI: https://malik7mb7.com/en/
  * License: MIT
- * Text Domain: jofotara-kit
  */
 
 declare(strict_types=1);

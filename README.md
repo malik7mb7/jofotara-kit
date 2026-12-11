@@ -152,7 +152,7 @@ RkFLRS1RUiA4ZDJiNmMxNC0wYTVlLTRmOTMtYjdjOC0xZTRhOWQzZjViNjA=
 
 ### Python
 
-Needs Python 3.10 or newer. Save as `send.py` in the clone and run `PYTHONPATH=python python send.py` (PowerShell: `$env:PYTHONPATH = "python"; python send.py`).
+Needs Python 3.10 or newer. Save as `send.py` in the clone and run `PYTHONPATH=python python3 send.py` (PowerShell on Windows: `$env:PYTHONPATH = "python"; python send.py`).
 
 ```python
 import os
@@ -302,7 +302,7 @@ The result also has `status`, `httpStatus`, `message`, `warnings`, `signedInvoic
 
 ## Fake server
 
-`npm run fake` listens at `http://127.0.0.1:8765/core/invoices/`; `node js/fake-server.js 9000` picks another port. It accepts `test-client` and `test-secret`, and answers `ALREADY_SUBMITTED` to a repeated number and UUID. In tests, start it from code and force the next answer through `queue`:
+`npm run fake` listens at `http://127.0.0.1:8765/core/invoices/`; `node js/fake-server.js 9000` picks another port, and `--help` shows the options. A port that is in use or not a number ends with a one-line message and exit code 1 or 2. It accepts `test-client` and `test-secret`, and answers `ALREADY_SUBMITTED` to a repeated number and UUID. In tests, start it from code and force the next answer through `queue`:
 
 ```js
 import { buildInvoice, JofotaraClient } from "./js/index.js";
@@ -338,6 +338,8 @@ accepted | SUBMITTED
 ## WooCommerce plugin (experimental)
 
 The plugin was tested only with stand-in WordPress functions (`wordpress/tests/run.php`), **never in a real WordPress or WooCommerce**. Try it on a test shop first.
+
+Its screens and order notes are in English only. It has no translations.
 
 A staging copy of your shop has the same keys, so it **sends real invoices**. Remove or change the keys on every copy.
 
@@ -435,7 +437,9 @@ You need Node.js 22 or newer, PHP 8.1 or newer with curl, and Python 3.10 or new
 npm test
 ```
 
-This runs the JavaScript, PHP library, plugin and Python tests. See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as described in [SECURITY.md](SECURITY.md).
+This runs the JavaScript, PHP library, plugin and Python tests. The Python step uses `python3` where it exists (Linux and macOS) and `python` otherwise. To run only the Python tests: `python3 -m unittest discover -s python/tests` (on Windows: `python -m ...`).
+
+CI runs the JavaScript and Python tests on Ubuntu, Windows and macOS (Node.js 22 and 24, Python 3.10 and 3.13), and the PHP library and plugin tests with PHP 8.1 to 8.4 on Ubuntu and PHP 8.1 on Windows. See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

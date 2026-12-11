@@ -3,7 +3,7 @@
 // It follows the answers shown in the ISTD guide. It does NOT run ISTD's validation rules.
 
 import { createServer } from "node:http";
-import { realpathSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const PATH = "/core/invoices/";
@@ -111,8 +111,54 @@ function isMain() {
   }
 }
 
-if (isMain()) {
-  const port = Number(process.argv[2] ?? 8765);
-  const fake = await startFakeServer({ port });
+const USAGE = `Usage: jofotara-fake [port]
+
+Starts a fake JoFotara server at http://127.0.0.1:<port>/core/invoices/ (default port 8765).
+It accepts Client-Id test-client and Secret-Key test-secret.
+
+Options:
+  -h, --help     Show this help
+  -v, --version  Show the version
+
+Exit codes: 0 stopped normally, 1 could not start, 2 wrong usage.`;
+
+/** Read the command line. Returns { help }, { version }, { port } or { error }. */
+export function parseCliArgs(args) {
+  if (args.length === 1 && (args[0] === "-h" || args[0] === "--help")) return { help: true };
+  if (args.length === 1 && (args[0] === "-v" || args[0] === "--version")) return { version: true };
+  if (args.length > 1) return { error: "Too many arguments." };
+  if (args.length === 0) return { port: 8765 };
+  const [arg] = args;
+  if (!/^\d{1,5}$/.test(arg) || Number(arg) > 65535) return { error: `Not a port number from 0 to 65535: ${arg}` };
+  return { port: Number(arg) };
+}
+
+async function main() {
+  const cli = parseCliArgs(process.argv.slice(2));
+  if (cli.help) {
+    console.log(USAGE);
+    return;
+  }
+  if (cli.version) {
+    const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+    console.log(pkg.version);
+    return;
+  }
+  if (cli.error) {
+    console.error(`${cli.error}\n\n${USAGE}`);
+    process.exitCode = 2;
+    return;
+  }
+  let fake;
+  try {
+    fake = await startFakeServer({ port: cli.port });
+  } catch (e) {
+    const reason = e?.code === "EADDRINUSE" ? `port ${cli.port} is already in use. Stop the other program or pass another port, such as: jofotara-fake 9000` : e?.message ?? String(e);
+    console.error(`jofotara-fake: ${reason}`);
+    process.exitCode = 1;
+    return;
+  }
   console.log(`Fake JoFotara at ${fake.url}\nClient-Id: test-client\nSecret-Key: test-secret\nStop with Ctrl+C.`);
 }
+
+if (isMain()) await main();
