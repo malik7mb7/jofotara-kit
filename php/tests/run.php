@@ -167,7 +167,11 @@ if (function_exists('curl_init') && function_exists('proc_open')) {
         $pipes,
     );
     for ($i = 0; $i < 100; $i++) {
-        $socket = @fsockopen('127.0.0.1', $port);
+        try {
+            $socket = @fsockopen('127.0.0.1', $port);
+        } catch (\ErrorException) {
+            $socket = false; // The fake server is still starting.
+        }
         if ($socket) {
             fclose($socket);
             break;
