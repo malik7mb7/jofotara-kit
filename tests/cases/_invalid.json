@@ -22,7 +22,7 @@
   { "name": "long postal code", "base": "sales-cash", "path": "buyer.postalCode", "value": "123456", "field": "buyer.postalCode" },
   { "name": "bad governorate", "base": "sales-cash", "path": "buyer.governorate", "value": "Amman", "field": "buyer.governorate" },
   { "name": "short phone", "base": "sales-cash", "path": "buyer.phone", "value": "12345678", "field": "buyer.phone" },
-  { "name": "phone with plus", "base": "sales-cash", "path": "buyer.phone", "value": "+962777888999", "field": "buyer.phone" },
+  { "name": "phone with plus", "base": "sales-cash", "path": "buyer.phone", "value": "+962790000999", "field": "buyer.phone" },
   { "name": "buyer as a list", "base": "sales-cash", "path": "buyer", "value": ["x"], "field": "buyer" },
   { "name": "receivable without name", "base": "export-receivable", "path": "buyer", "field": "buyer.name" },
   { "name": "large cash without name", "base": "export-receivable", "set": { "payment": "cash", "buyer": {}, "lines": [{ "name": "x", "quantity": 1, "unitPrice": "10000.001", "taxRate": 0 }] }, "field": "buyer.name" },

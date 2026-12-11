@@ -241,7 +241,7 @@ namespace {
         $order = new FakeOrder($changes + [
             'id' => $id, 'order_number' => (string) (1000 + $id), 'status' => 'completed', 'currency' => 'JOD', 'payment_method' => 'cod',
             'billing_country' => 'JO', 'shipping_country' => '', 'billing_state' => 'JO-AM', 'billing_postcode' => '11118',
-            'billing_phone' => '+962 7 7788 8999', 'billing_company' => '', 'billing_first_name' => 'Sample',
+            'billing_phone' => '+962 7 9000 0999', 'billing_company' => '', 'billing_first_name' => 'Sample',
             'billing_last_name' => 'Customer', 'total' => '26.680', 'total_tax' => '3.680', 'total_refunded' => 0,
             'items' => [
                 'line_item' => [item('Coffee', 2, '20.000', '20.000', '3.200', [1 => '3.2'])],
@@ -312,7 +312,7 @@ namespace {
         same('test-secret', Fake::$requests[0]['headers']['Secret-Key']);
         $xml = sent_xml(0);
         foreach (['<cbc:ID>1001</cbc:ID>', 'name="012">388<', '<cbc:PayableAmount currencyID="JO">26.680<',
-            '<cbc:Telephone>962777888999<', '<cbc:CountrySubentityCode>JO-AM<', 'Sample Customer', '<cbc:Name>Delivery<'] as $part) {
+            '<cbc:Telephone>962790000999<', '<cbc:CountrySubentityCode>JO-AM<', 'Sample Customer', '<cbc:Name>Delivery<'] as $part) {
             same(true, str_contains($xml, $part));
         }
         same('accepted', $order->meta[STATE]['status']);
